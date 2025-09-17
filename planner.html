@@ -1,0 +1,61 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a> | 
+    <a href="math.html">Math</a> | 
+    <a href="english.html">English</a> | 
+    <a href="science.html">Science</a> | 
+    <a href="about.html">About</a> | 
+    <a href="contact.html">Contact</a>
+</div>
+
+<h1>📝 Study Planner</h1>
+
+<div class="planner-card">
+    <h2>My Notes</h2>
+    <textarea id="notes" placeholder="Write your notes here..."></textarea>
+    <div class="button-row">
+        <button id="saveBtn">💾 Save Notes</button>
+        <button id="clearBtn">🗑️ Clear Notes</button>
+    </div>
+    <p id="message"></p>
+</div>
+
+<script>
+const notesArea = document.getElementById('notes')
+const saveBtn = document.getElementById('saveBtn')
+const clearBtn = document.getElementById('clearBtn')
+const message = document.getElementById('message')
+
+// Load saved notes
+window.onload = () => {
+    if (localStorage.getItem('myNotes')) {
+        notesArea.value = localStorage.getItem('myNotes')
+    }
+}
+
+// Save notes
+saveBtn.onclick = () => {
+    localStorage.setItem('myNotes', notesArea.value)
+    message.textContent = "✅ Notes saved!"
+    setTimeout(() => { message.textContent = ""; }, 2000)
+}
+
+// Clear notes
+clearBtn.onclick = () => {
+    notesArea.value = ""
+    localStorage.removeItem('myNotes')
+    message.textContent = "🗑️ Notes cleared!"
+    setTimeout(() => { message.textContent = ""; }, 2000)
+}
+</script>
+
+</body>
+</html>
